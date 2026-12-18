@@ -3,7 +3,7 @@ import type { AggregateResult, AggregateTurn } from "../aggregate.js";
 import type { Attribution } from "../attribute.js";
 import type { CacheAnalysis } from "../cost/cache.js";
 import type { CostBreakdown } from "../cost/calculator.js";
-import type { Turn } from "../turns.js";
+import { turnsTitle, type Turn } from "../turns.js";
 import { advise, type Advice } from "../advise.js";
 import { categoryRows } from "../categories.js";
 import { subagentLabel, turnLabel } from "../privacy.js";
@@ -64,9 +64,7 @@ function categoryLines(attr: Attribution, totalUSD: number): string[] {
 
 function turnLines(turns: Turn[], sessionIdOf?: (t: Turn) => string): string[] {
   if (turns.length === 0) return [];
-  const title = sessionIdOf
-    ? `Top ${turns.length} ${costShown() ? "most expensive" : "largest"} turns (all sessions)`
-    : `Top ${turns.length} ${costShown() ? "most expensive" : "largest"} turns`;
+  const title = turnsTitle(turns.length, sessionIdOf !== undefined);
   const lines = [``, `  ${bold(title)}`, dim(`  ${RULE}`)];
   for (const t of turns) {
     const sid = sessionIdOf ? dim(`${sessionIdOf(t)}  `) : "";

@@ -43,8 +43,8 @@ Potential savings: ≈ **$0.95**
 | Cost | Session | Time | What happened | In / Out |
 |---:|---|---|---|---:|
 | $3.50 | \`11111111\` | 09:59 | "abcdefghijabcdefghij" · text response | 100 K / 60 K |
-| $1.48 | \`434bccac\` | 07:44 | "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghi…" · Write ×2 + Read + Edit, +1 more tools, sub-agent ×1 | 50 K / 2 K |
-| $1.39 | \`434bccac\` | 07:44 | "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghi…" · Write ×2 + Read + Edit, +1 more tools | 50 K / 2 K |
+| $1.48 | \`434bccac\` | 07:44 | "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghi…" · Write ×2 + Read + Edit, +1 more tool, sub-agent ×1 | 50 K / 2 K |
+| $1.39 | \`434bccac\` | 07:44 | "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghi…" · Write ×2 + Read + Edit, +1 more tool | 50 K / 2 K |
 | $0.60 | \`22222222\` | 09:59 | "abcdefghijabcdefghij" · text response | 100 K / 20 K |
 | $0.27 | \`434bccac\` | 07:41 | "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghi…" · Bash + Skill | 26 K / 761 |
 
@@ -119,7 +119,7 @@ Potential savings: ≈ **$0.47**
 
 | Cost | Time | What happened | In / Out |
 |---:|---|---|---:|
-| $1.39 | 07:44 | "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghi…" · Write ×2 + Read + Edit, +1 more tools | 50 K / 2 K |
+| $1.39 | 07:44 | "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghi…" · Write ×2 + Read + Edit, +1 more tool | 50 K / 2 K |
 | $0.27 | 07:41 | "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghi…" · Bash + Skill | 26 K / 761 |
 
 ### Per model
@@ -163,7 +163,7 @@ exports[`markdown report > snapshot: fixtures/compaction.jsonl 1`] = `
 
 Potential savings: ≈ **$0.06**
 
-### Top 1 most expensive turns
+### Most expensive turn
 
 | Cost | Time | What happened | In / Out |
 |---:|---|---|---:|
@@ -200,7 +200,7 @@ exports[`markdown report > snapshot: fixtures/server-tools.jsonl 1`] = `
 - Cache hit rate: **0%**, saved ≈ $0.00 vs. uncached
 - No mid-session cache rebuilds detected
 
-### Top 1 most expensive turns
+### Most expensive turn
 
 | Cost | Time | What happened | In / Out |
 |---:|---|---|---:|

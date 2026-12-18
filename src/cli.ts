@@ -57,6 +57,7 @@ Options:
   --pricing <file>  JSON file overriding the built-in price table (with --cost)
   --redact          hide your prompt text (turns show tool activity instead)
   --no-color        disable colored output (NO_COLOR env also respected)
+  -v, --version     show the installed version
   -h, --help        show this help
 
 Card options:
@@ -154,6 +155,10 @@ function resolveTarget(arg: string | undefined, all: boolean): Target {
 // Claude Code renders ANSI colors in the status line even though stdout is a
 // pipe, so colors stay on unless explicitly disabled.
 if (process.argv[2] === "statusline") {
+  if (process.argv.includes("-h") || process.argv.includes("--help")) {
+    console.log(HELP);
+    process.exit(0);
+  }
   setColorEnabled(!process.env.NO_COLOR && !process.argv.includes("--no-color"));
   if (process.argv.includes("--cost")) setUnit("usd");
   let raw = "";
@@ -231,6 +236,11 @@ for (let i = 0; i < argv.length; i++) {
   if (a === "-h" || a === "--help") {
     console.log(HELP);
     process.exit(0);
+  } else if (a === "-v" || a === "--version") {
+    // package.json sits one level above both src/ and dist/.
+    const pkg = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+    console.log(pkg.version);
+    process.exit(0);
   } else if (a === "--json") {
     json = true;
   } else if (a === "--all") {
@@ -293,7 +303,7 @@ for (let i = 0; i < argv.length; i++) {
       process.exit(1);
     }
   } else if (a.startsWith("-")) {
-    console.error(`Unknown option: ${a}\n\n${HELP}`);
+    console.error(`Unknown option: ${a}\nRun "tokenbill --help" to see every option.`);
     process.exit(1);
   } else {
     target = a;

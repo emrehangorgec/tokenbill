@@ -94,7 +94,7 @@ exports[`--json output > golden snapshot (subagent session) 1`] = `
     {
       "startTime": "2026-07-11T07:44:11.419Z",
       "costUSD": 1.484694,
-      "description": "Write ×2 + Read + Edit, +1 more tools, sub-agent ×1",
+      "description": "Write ×2 + Read + Edit, +1 more tool, sub-agent ×1",
       "prompt": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghi…",
       "outputTokens": 1807,
       "inputGrowthTokens": 49922,

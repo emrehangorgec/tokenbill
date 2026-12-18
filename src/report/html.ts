@@ -10,7 +10,7 @@ import type { AggregateResult } from "../aggregate.js";
 import type { Attribution } from "../attribute.js";
 import type { CacheAnalysis } from "../cost/cache.js";
 import type { CostBreakdown, ModelBreakdown } from "../cost/calculator.js";
-import type { Turn } from "../turns.js";
+import { turnsTitle, type Turn } from "../turns.js";
 import { advise, type Advice } from "../advise.js";
 import { pricingLabel } from "../cost/pricing.js";
 import { dailyTrend, type DayBucket } from "../trends.js";
@@ -192,11 +192,7 @@ function turnsSection(turns: (Turn & { sessionId?: string })[], aggregate: boole
     ];
     return cells;
   });
-  const which = costShown() ? "most expensive" : "largest";
-  const title = aggregate
-    ? `Top ${turns.length} ${which} turns (all sessions)`
-    : `Top ${turns.length} ${which} turns`;
-  return section(title, table(headers, rows, true));
+  return section(turnsTitle(turns.length, aggregate), table(headers, rows, true));
 }
 
 function subagentSection(result: AggregateResult, limit = 10): string {
