@@ -9,7 +9,7 @@ import type { AggregateResult } from "../aggregate.js";
 import type { Attribution, Categories } from "../attribute.js";
 import type { CacheAnalysis } from "../cost/cache.js";
 import type { CostBreakdown, ModelBreakdown } from "../cost/calculator.js";
-import type { Turn } from "../turns.js";
+import { turnsTitle, type Turn } from "../turns.js";
 import { advise, type Advice } from "../advise.js";
 import { pricingLabel } from "../cost/pricing.js";
 import { dailyTrend } from "../trends.js";
@@ -86,9 +86,7 @@ function adviceSection(advice: Advice): string[] {
 
 function turnSection(turns: Turn[], sessionIdOf?: (t: Turn) => string): string[] {
   if (turns.length === 0) return [];
-  const title = sessionIdOf
-    ? `Top ${turns.length} ${costShown() ? "most expensive" : "largest"} turns (all sessions)`
-    : `Top ${turns.length} ${costShown() ? "most expensive" : "largest"} turns`;
+  const title = turnsTitle(turns.length, sessionIdOf !== undefined);
   const lines = [`### ${title}`, ""];
   lines.push(
     sessionIdOf

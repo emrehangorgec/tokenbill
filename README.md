@@ -60,8 +60,9 @@ npx tokenbill <session.jsonl>      # deep-dive report for one specific session
 ```
 
 Run it from a project directory and you get the whole project: per-session
-totals, combined categories, and the largest turns across all sessions. Run it anywhere else and it falls back to your most recent
-session. Zero configuration either way.
+totals, combined categories, and the largest turns across all sessions. Run it
+anywhere else and it falls back to your most recent session. Zero configuration
+either way.
 
 Options:
 
@@ -79,6 +80,8 @@ Options:
 --pricing <file>  override the built-in price table with your own JSON (with --cost)
 --redact          hide your prompt text (turns show tool activity instead)
 --no-color        disable colored output (NO_COLOR env also respected)
+-v, --version     show the installed version
+-h, --help        show every option
 ```
 
 ### Share card

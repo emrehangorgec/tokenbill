@@ -5,6 +5,7 @@
  */
 import type { NormalizedRequest, NormalizedSession } from "./adapters/types.js";
 import { requestCostUSD } from "./cost/calculator.js";
+import { costShown } from "./unit.js";
 
 export interface Turn {
   index: number;
@@ -38,11 +39,19 @@ function describe(t: Turn): string {
         .map(([name, n]) => (n > 1 ? `${toolName(name)} ×${n}` : toolName(name)))
         .join(" + "),
     );
-    if (tools.length > 3) parts.push(`+${tools.length - 3} more tools`);
+    const more = tools.length - 3;
+    if (more > 0) parts.push(`+${more} more tool${more > 1 ? "s" : ""}`);
   }
   if (t.subagents.size > 0) parts.push(`sub-agent ×${t.subagents.size}`);
   if (t.hasCompaction) parts.push("context compacted");
   return parts.join(", ");
+}
+
+/** Section heading for a turn list: "Top 5 largest turns", or "Largest turn" for a single one. */
+export function turnsTitle(count: number, allSessions: boolean): string {
+  const which = costShown() ? "most expensive" : "largest";
+  const title = count === 1 ? `${which[0].toUpperCase()}${which.slice(1)} turn` : `Top ${count} ${which} turns`;
+  return allSessions ? `${title} (all sessions)` : title;
 }
 
 export function segmentTurns(session: NormalizedSession): Turn[] {

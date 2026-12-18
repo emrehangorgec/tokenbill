@@ -6,6 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- `--version` (`-v`) prints the installed version.
+
+### Changed
+- An unknown option prints a short error that points to `--help`, instead of
+  burying the message above the full help text.
+
+### Fixed
+- `tokenbill statusline --help` shows the help instead of `tokenbill -`.
+- Reports with a single turn are titled "Largest turn" instead of "Top 1
+  largest turns", and one extra tool reads "+1 more tool".
+
 ## [1.0.0] - 2026-10-28
 
 ### Changed
