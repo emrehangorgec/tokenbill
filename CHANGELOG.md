@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- `--open` opens the `--html` report in the default browser once it is written.
 - `--version` (`-v`) prints the installed version.
 
 ### Changed
