@@ -8,21 +8,23 @@ exports[`html report > golden snapshot (basic session) 1`] = `
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tokenbill report</title>
 <style>
-  body{margin:0;background:#0d1117;color:#d4d4d4;font:14px/1.5 'Cascadia Code','SF Mono',Consolas,Menlo,monospace}
+  :root{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--border:#21262d;--fg:#d4d4d4;--dim:#6e7681;--brand:#00d7ff;--generation:#d75fd7;--toolResults:#5fafff;--fileReads:#5fd7d7;--overhead:#8a8a8a;--cacheWrites:#d7af5f;--compaction:#ff5f5f;--serverTools:#87d787;--good:#5fd787;--warn:#ffaf00;--bad:#ff5f5f}
+  @media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#f6f8fa;--panel:#ffffff;--border:#d8dee4;--fg:#1f2328;--dim:#59636e;--brand:#006d8f;--generation:#a626a4;--toolResults:#0a5fc2;--fileReads:#0f766e;--overhead:#5f6670;--cacheWrites:#8a5a00;--compaction:#c62828;--serverTools:#2e7d32;--good:#1a7f37;--warn:#9a6000;--bad:#c62828}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 'Cascadia Code','SF Mono',Consolas,Menlo,monospace}
   main{max-width:900px;margin:0 auto;padding:32px 20px 48px}
   h1{font-size:20px;margin:0}
-  h1 .brand{color:#00d7ff}
-  h2{font-size:14px;margin:0 0 10px;color:#d4d4d4}
-  .dim{color:#6e7681}
-  .total{font-size:34px;font-weight:bold;color:#00d7ff;margin:14px 0 4px}
-  section{background:#161b22;border:1px solid #21262d;border-radius:8px;padding:16px 18px;margin-top:16px}
+  h1 .brand{color:var(--brand)}
+  h2{font-size:14px;margin:0 0 10px;color:var(--fg)}
+  .dim{color:var(--dim)}
+  .total{font-size:34px;font-weight:bold;color:var(--brand);margin:14px 0 4px}
+  section{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin-top:16px}
   .catrow{display:flex;align-items:center;gap:10px;margin:5px 0}
   .catlabel{flex:0 0 260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .catlabel small{display:block;font-size:11px;color:#6e7681;overflow:hidden;text-overflow:ellipsis}
-  .prompt{color:#d4d4d4}
-  .cattrack{flex:1;height:12px;background:#21262d;border-radius:6px;overflow:hidden}
+  .catlabel small{display:block;font-size:11px;color:var(--dim);overflow:hidden;text-overflow:ellipsis}
+  .prompt{color:var(--fg)}
+  .cattrack{flex:1;height:12px;background:var(--border);border-radius:6px;overflow:hidden}
   .catfill{display:block;height:100%}
-  .catpct{flex:0 0 42px;text-align:right;color:#6e7681}
+  .catpct{flex:0 0 42px;text-align:right;color:var(--dim)}
   .catusd{flex:0 0 76px;text-align:right}
   p{margin:6px 0}
   .finding{margin:6px 0}
@@ -30,14 +32,14 @@ exports[`html report > golden snapshot (basic session) 1`] = `
   .trend{display:flex;align-items:flex-end;gap:6px;padding-top:8px}
   .daycol{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:0}
   .daybar{width:100%;max-width:42px;border-radius:3px 3px 0 0}
-  .daylabel{font-size:11px;color:#6e7681}
+  .daylabel{font-size:11px;color:var(--dim)}
   .dayusd{font-size:11px;min-height:16px}
   table{width:100%;border-collapse:collapse;margin-top:4px}
-  th,td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid #21262d;vertical-align:top}
-  th{color:#6e7681;font-weight:normal}
+  th,td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--dim);font-weight:normal}
   .sortable th{cursor:pointer;user-select:none}
-  .sortable th:hover{color:#d4d4d4}
-  footer{margin-top:20px;color:#6e7681;font-size:12px}
+  .sortable th:hover{color:var(--fg)}
+  footer{margin-top:20px;color:var(--dim);font-size:12px}
   @media (max-width:640px){.catlabel{flex-basis:140px}}
 </style>
 </head>
@@ -46,9 +48,9 @@ exports[`html report > golden snapshot (basic session) 1`] = `
 <h1><span class="brand">tokenbill</span> <span class="dim">session 434bccac · 4m · claude-fable-5</span></h1>
 <div class="total">$1.66</div>
 <div class="dim">TOTAL ESTIMATED COST</div>
-<section><h2>Where it went</h2><div class="catrow" title="a one-time premium that makes later re-reads 10x cheaper"><span class="catlabel" style="color:#d7af5f">Caching the context<small>a one-time premium that makes later re-reads 10x cheaper</small></span><span class="cattrack"><span class="catfill" style="width:69.8%;background:#d7af5f"></span></span><span class="catpct">70%</span><span class="catusd">$1.16</span></div><div class="catrow" title="system prompt, instructions and your messages go out again with every request"><span class="catlabel" style="color:#8a8a8a">Re-sending the conversation<small>system prompt, instructions and your messages go out again with every request</small></span><span class="cattrack"><span class="catfill" style="width:22.3%;background:#8a8a8a"></span></span><span class="catpct">22%</span><span class="catusd">$0.37</span></div><div class="catrow" title="the tokens the model wrote back"><span class="catlabel" style="color:#d75fd7">Writing replies &amp; code<small>the tokens the model wrote back</small></span><span class="cattrack"><span class="catfill" style="width:7.7%;background:#d75fd7"></span></span><span class="catpct">8%</span><span class="catusd">$0.13</span></div><div class="catrow" title="results of shell commands, searches and other tools, kept in context"><span class="catlabel" style="color:#5fafff">Command &amp; tool output<small>results of shell commands, searches and other tools, kept in context</small></span><span class="cattrack"><span class="catfill" style="width:0.2%;background:#5fafff"></span></span><span class="catpct">0%</span><span class="catusd">$0.00</span></div><div class="catrow" title="file contents pulled into the conversation"><span class="catlabel" style="color:#5fd7d7">Files it read<small>file contents pulled into the conversation</small></span><span class="cattrack"><span class="catfill" style="width:0.0%;background:#5fd7d7"></span></span><span class="catpct">0%</span><span class="catusd">$0.00</span></div></section>
-<section><h2>Cache efficiency</h2><p>Cache hit rate: <b style="color:#5fd787">87%</b> &middot; saved &asymp; <b style="color:#5fd787">$3.35</b> vs. uncached</p><p>Wasted on cache re-writes after prefix breaks: <b style="color:#ff5f5f">$0.47</b> <span class="dim">(1 rebuild)</span></p></section>
-<section><h2>Recommendations</h2><div class="finding"><span style="color:#ffaf00">&#9888;</span> 1 cache prefix break cost you ≈ $0.47<div class="dim finddetail">&rarr; usually mid-session config or system prompt changes; keep the prompt prefix stable</div></div><div class="finding"><span style="color:#5fd787">&#10003;</span> cache hit rate 87% - healthy</div><p class="dim">Potential savings this project: &asymp; $0.47</p></section>
+<section><h2>Where it went</h2><div class="catrow" title="a one-time premium that makes later re-reads 10x cheaper"><span class="catlabel" style="color:var(--cacheWrites)">Caching the context<small>a one-time premium that makes later re-reads 10x cheaper</small></span><span class="cattrack"><span class="catfill" style="width:69.8%;background:var(--cacheWrites)"></span></span><span class="catpct">70%</span><span class="catusd">$1.16</span></div><div class="catrow" title="system prompt, instructions and your messages go out again with every request"><span class="catlabel" style="color:var(--overhead)">Re-sending the conversation<small>system prompt, instructions and your messages go out again with every request</small></span><span class="cattrack"><span class="catfill" style="width:22.3%;background:var(--overhead)"></span></span><span class="catpct">22%</span><span class="catusd">$0.37</span></div><div class="catrow" title="the tokens the model wrote back"><span class="catlabel" style="color:var(--generation)">Writing replies &amp; code<small>the tokens the model wrote back</small></span><span class="cattrack"><span class="catfill" style="width:7.7%;background:var(--generation)"></span></span><span class="catpct">8%</span><span class="catusd">$0.13</span></div><div class="catrow" title="results of shell commands, searches and other tools, kept in context"><span class="catlabel" style="color:var(--toolResults)">Command &amp; tool output<small>results of shell commands, searches and other tools, kept in context</small></span><span class="cattrack"><span class="catfill" style="width:0.2%;background:var(--toolResults)"></span></span><span class="catpct">0%</span><span class="catusd">$0.00</span></div><div class="catrow" title="file contents pulled into the conversation"><span class="catlabel" style="color:var(--fileReads)">Files it read<small>file contents pulled into the conversation</small></span><span class="cattrack"><span class="catfill" style="width:0.0%;background:var(--fileReads)"></span></span><span class="catpct">0%</span><span class="catusd">$0.00</span></div></section>
+<section><h2>Cache efficiency</h2><p>Cache hit rate: <b style="color:var(--good)">87%</b> &middot; saved &asymp; <b style="color:var(--good)">$3.35</b> vs. uncached</p><p>Wasted on cache re-writes after prefix breaks: <b style="color:var(--bad)">$0.47</b> <span class="dim">(1 rebuild)</span></p></section>
+<section><h2>Recommendations</h2><div class="finding"><span style="color:var(--warn)">&#9888;</span> 1 cache prefix break cost you ≈ $0.47<div class="dim finddetail">&rarr; usually mid-session config or system prompt changes; keep the prompt prefix stable</div></div><div class="finding"><span style="color:var(--good)">&#10003;</span> cache hit rate 87% - healthy</div><p class="dim">Potential savings this project: &asymp; $0.47</p></section>
 <section><h2>Top 2 most expensive turns</h2><table class="sortable"><thead><tr><th data-kind="num" onclick="st(this,0)">Cost</th><th data-kind="str" onclick="st(this,1)">Time</th><th data-kind="str" onclick="st(this,2)">What happened</th><th data-kind="num" onclick="st(this,3)">In</th><th data-kind="num" onclick="st(this,4)">Out</th></tr></thead><tbody><tr><td><b data-v="1.3920610000000002">$1.39</b></td><td>07:44</td><td><span class="prompt">abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghi…</span><br><span class="dim">Write ×2 + Read + Edit, +1 more tool</span></td><td><span class="dim" data-v="49922">50 K</span></td><td><span class="dim" data-v="1788">2 K</span></td></tr><tr><td><b data-v="0.26662600000000003">$0.27</b></td><td>07:41</td><td><span class="prompt">abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghi…</span><br><span class="dim">Bash + Skill</span></td><td><span class="dim" data-v="25954">26 K</span></td><td><span class="dim" data-v="761">761</span></td></tr></tbody></table></section>
 <section><h2>Per model</h2><table><thead><tr><th>Model</th><th>In</th><th>Out</th><th>Cost</th></tr></thead><tbody><tr><td>claude-fable-5</td><td><span data-v="430631">431 K</span></td><td><span data-v="2549">3 K</span></td><td><b data-v="1.6586870000000002">$1.66</b></td></tr></tbody></table></section>
 <footer>API-equivalent cost estimate &middot; prices as of <PRICING_AS_OF> &middot; subscription users pay flat fees</footer>

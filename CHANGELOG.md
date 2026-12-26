@@ -13,6 +13,7 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 - An unknown option prints a short error that points to `--help`, instead of
   burying the message above the full help text.
+- The HTML report follows the reader's system setting: light or dark.
 
 ### Fixed
 - `tokenbill statusline --help` shows the help instead of `tokenbill -`.

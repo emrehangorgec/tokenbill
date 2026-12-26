@@ -79,6 +79,19 @@ describe("html report", () => {
     }
   });
 
+  it("defines every color for both themes", () => {
+    const html = singleHtml("fixtures/basic.jsonl");
+    const names = (block: string | undefined) => [...(block ?? "").matchAll(/--(\w+):#/g)].map((m) => m[1]);
+    const dark = names(/:root\{color-scheme:dark;([^}]*)\}/.exec(html)?.[1]);
+    const light = names(/prefers-color-scheme:light\)\{:root\{color-scheme:light;([^}]*)\}/.exec(html)?.[1]);
+    expect(dark.length).toBeGreaterThan(0);
+    expect(light).toEqual(dark);
+    const used = new Set([...html.matchAll(/var\(--(\w+)\)/g)].map((m) => m[1]));
+    for (const name of used) expect(dark).toContain(name);
+    // A color written straight into the markup would not follow the theme.
+    expect(html.replace(/:root\{[^}]*\}/g, "")).not.toMatch(/#[0-9a-f]{6}\b/i);
+  });
+
   it("golden snapshot (basic session)", () => {
     expect(stablePricingDate(singleHtml("fixtures/basic.jsonl"))).toMatchSnapshot();
   });
