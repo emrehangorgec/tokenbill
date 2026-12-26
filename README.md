@@ -74,6 +74,7 @@ Options:
 --until <date>    include sessions through the end of YYYY-MM-DD (UTC),
                   or the day resolved from 7d or 2w (same as --since)
 --html [file]     shareable single-file HTML report (default: tokenbill-report.html)
+--open            open the --html report in your browser once it is written
 --md [file]       GitHub Markdown report to stdout or a .md file (PR comments, job summaries)
 --top <n>         number of largest turns to show (default 10)
 --budget <usd>    exit 2 if the estimated cost exceeds this amount (for CI; implies --cost)

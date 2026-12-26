@@ -16,6 +16,7 @@ import {
   resolveProjectLogDir,
 } from "./project-dir.js";
 import { svgToPng } from "./card-png.js";
+import { openFile } from "./open-file.js";
 import { setShowPrompts } from "./privacy.js";
 import { cardCaption, cardData, renderCardSvg } from "./report/card.js";
 import { renderAggregateHtml, renderHtml } from "./report/html.js";
@@ -48,6 +49,7 @@ Options:
   --json            machine-readable output
   --html [file]     write a shareable single-file HTML report
                     (default: tokenbill-report.html)
+  --open            open the --html report in your browser once it is written
   --md [file]       GitHub Markdown report, to stdout or a .md file
                     (PR comments, $GITHUB_STEP_SUMMARY)
   --top <n>         number of largest turns to show (default 10)
@@ -177,6 +179,7 @@ const argv = process.argv.slice(card ? 3 : 2);
 let json = false;
 let all = false;
 let html: string | undefined;
+let open = false;
 let md: string | true | undefined;
 let top = 10;
 let budget: number | undefined;
@@ -259,6 +262,8 @@ for (let i = 0; i < argv.length; i++) {
   } else if (a === "--html") {
     html =
       argv[i + 1] && argv[i + 1].endsWith(".html") ? path.resolve(argv[++i]) : path.resolve("tokenbill-report.html");
+  } else if (a === "--open") {
+    open = true;
   } else if (a === "--md") {
     md = argv[i + 1] && argv[i + 1].endsWith(".md") ? path.resolve(argv[++i]) : true;
   } else if (a === "--redact") {
@@ -358,9 +363,21 @@ if ([json, html, md].filter(Boolean).length > 1) {
   process.exit(1);
 }
 
+if (open && !html) {
+  console.error("--open needs --html");
+  process.exit(1);
+}
+
 if (all && target !== undefined) {
   console.error("--all cannot be combined with a session or project path");
   process.exit(1);
+}
+
+/** Writes the --html report, and opens it with --open. The path is printed either way. */
+function emitHtml(file: string, text: string): void {
+  fs.writeFileSync(file, text);
+  console.error(`Wrote ${file}`);
+  if (open) openFile(file, () => console.error("Could not open it: this system has no default opener."));
 }
 
 /** --md goes to stdout unless a .md file was named. */
@@ -403,8 +420,7 @@ try {
     if (card) {
       writeCard(aggregate([session], top), projectName([session.cwd]) ?? session.sessionId.slice(0, 8));
     } else if (html) {
-      fs.writeFileSync(html, renderHtml(session, cost, attr, turns, cache));
-      console.error(`Wrote ${html}`);
+      emitHtml(html, renderHtml(session, cost, attr, turns, cache));
     } else if (md) {
       emitMarkdown(renderMarkdown(session, cost, attr, turns, cache));
     } else {
@@ -425,8 +441,7 @@ try {
     if (card) {
       writeCard(result, all ? "all my projects" : label);
     } else if (html) {
-      fs.writeFileSync(html, renderAggregateHtml(result, label));
-      console.error(`Wrote ${html}`);
+      emitHtml(html, renderAggregateHtml(result, label));
     } else if (md) {
       emitMarkdown(renderAggregateMarkdown(result, label));
     } else {
