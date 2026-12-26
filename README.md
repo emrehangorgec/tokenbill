@@ -229,7 +229,7 @@ sessions match, the command exits with code 1 and an explanatory message.
 - **Daily trend** - a sparkline and per-day breakdown of the last 14 days (project reports).
 - **With `--cost`** - the same report in API-equivalent dollars: per-model prices with effective dates, cache reads at 0.1×, cache writes at their 5-minute (1.25×) or 1-hour (2×) premium, web searches at $10 per 1,000, dollars saved by the cache and wasted on rebuilds, and a "potential savings" estimate.
 - **Markdown report** - `--md` renders the same report as GitHub tables for PR comments and job summaries.
-- **Shareable HTML report** - `--html` writes the whole report as one self-contained dark-theme HTML file (no external requests, sortable turn table) you can open, screenshot, or send to your team.
+- **Shareable HTML report** - `--html` writes the whole report as one self-contained HTML file (no external requests, sortable turn table, light or dark to match the reader's system) you can open, screenshot, or send to your team.
 
 ## Honest caveats
 

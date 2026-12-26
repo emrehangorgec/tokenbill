@@ -1,7 +1,8 @@
 /**
  * Single-file HTML report: inline CSS + a tiny inline sort script, no external
- * requests, dark theme matching the terminal palette. The output is meant to
- * be opened locally or shared as one self-contained file.
+ * requests. Dark matches the terminal palette; a reader whose system is set to
+ * light gets the light one. The output is meant to be opened locally or shared
+ * as one self-contained file.
  */
 import { categoryRows } from "../categories.js";
 import { subagentTask, turnPrompt } from "../privacy.js";
@@ -16,7 +17,7 @@ import { pricingLabel } from "../cost/pricing.js";
 import { dailyTrend, type DayBucket } from "../trends.js";
 import { amount, costShown, tokens as tok } from "../unit.js";
 
-const C = {
+const DARK = {
   bg: "#0d1117",
   panel: "#161b22",
   border: "#21262d",
@@ -34,6 +35,33 @@ const C = {
   warn: "#ffaf00",
   bad: "#ff5f5f",
 };
+
+/** Same roles on white. Every text color keeps a contrast of at least 4.5:1. */
+const LIGHT: typeof DARK = {
+  bg: "#f6f8fa",
+  panel: "#ffffff",
+  border: "#d8dee4",
+  fg: "#1f2328",
+  dim: "#59636e",
+  brand: "#006d8f",
+  generation: "#a626a4",
+  toolResults: "#0a5fc2",
+  fileReads: "#0f766e",
+  overhead: "#5f6670",
+  cacheWrites: "#8a5a00",
+  compaction: "#c62828",
+  serverTools: "#2e7d32",
+  good: "#1a7f37",
+  warn: "#9a6000",
+  bad: "#c62828",
+};
+
+/** CSS references to the palette, so inline styles follow the theme too. */
+const C = Object.fromEntries(Object.keys(DARK).map((name) => [name, `var(--${name})`])) as typeof DARK;
+
+function variables(palette: typeof DARK): string {
+  return Object.entries(palette).map(([name, value]) => `--${name}:${value}`).join(";");
+}
 
 function esc(s: string): string {
   return s
@@ -245,6 +273,8 @@ function page(subtitle: string, totalUSD: number, sections: string[]): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tokenbill report</title>
 <style>
+  :root{color-scheme:dark;${variables(DARK)}}
+  @media (prefers-color-scheme:light){:root{color-scheme:light;${variables(LIGHT)}}}
   body{margin:0;background:${C.bg};color:${C.fg};font:14px/1.5 'Cascadia Code','SF Mono',Consolas,Menlo,monospace}
   main{max-width:900px;margin:0 auto;padding:32px 20px 48px}
   h1{font-size:20px;margin:0}
