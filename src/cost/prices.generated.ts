@@ -17,7 +17,7 @@
 import type { PriceTable } from "./pricing.js";
 
 export const GENERATED_PRICES: PriceTable = {
-  asOf: "2026-12-14",
+  asOf: "2026-12-28",
   source: "litellm@main + pricing.overrides.json",
   batchMult: 0.5,
   serverTools: { webSearchPerRequest: 0.01, webFetchPerRequest: 0 },
@@ -51,6 +51,7 @@ export const GENERATED_PRICES: PriceTable = {
     { match: "claude-opus-4-8", inputPerMTok: 5, outputPerMTok: 25, cacheReadMult: 0.1, cacheWrite5mMult: 1.25, cacheWrite1hMult: 2, fast: { inputPerMTok: 10, outputPerMTok: 50 } },
     { match: "claude-opus-5", inputPerMTok: 5, outputPerMTok: 25, cacheReadMult: 0.1, cacheWrite5mMult: 1.25, cacheWrite1hMult: 2, fast: { inputPerMTok: 10, outputPerMTok: 50 } },
     { match: "claude-opus-5-5", inputPerMTok: 4, outputPerMTok: 20, cacheReadMult: 0.05, cacheWrite5mMult: 1.25, cacheWrite1hMult: 2 },
+    { match: "claude-opus-5-6", inputPerMTok: 4, outputPerMTok: 20, cacheReadMult: 0.05, cacheWrite5mMult: 1.25, cacheWrite1hMult: 2 },
     { match: "claude-sonnet-4-0", inputPerMTok: 3, outputPerMTok: 15, cacheReadMult: 0.1, cacheWrite5mMult: 1.25, cacheWrite1hMult: 2, note: "retired model, rate frozen" },
     { match: "claude-sonnet-4-20250514", inputPerMTok: 3, outputPerMTok: 15, cacheReadMult: 0.1, cacheWrite5mMult: 1.25, cacheWrite1hMult: 2, note: "retired model, rate frozen" },
     { match: "claude-sonnet-4-5", inputPerMTok: 3, outputPerMTok: 15, cacheReadMult: 0.1, cacheWrite5mMult: 1.25, cacheWrite1hMult: 2 },
@@ -59,5 +60,6 @@ export const GENERATED_PRICES: PriceTable = {
     { match: "claude-sonnet-5", inputPerMTok: 2, outputPerMTok: 10, cacheReadMult: 0.1, cacheWrite5mMult: 1.25, cacheWrite1hMult: 2, effectiveTo: "2026-08-31", note: "introductory pricing" },
     { match: "claude-sonnet-5", inputPerMTok: 3, outputPerMTok: 15, cacheReadMult: 0.1, cacheWrite5mMult: 1.25, cacheWrite1hMult: 2, effectiveFrom: "2026-09-01", note: "standard rate after intro period" },
     { match: "claude-sonnet-5-5", inputPerMTok: 2, outputPerMTok: 10, cacheReadMult: 0.05, cacheWrite5mMult: 1.25, cacheWrite1hMult: 2 },
+    { match: "claude-sonnet-5-6", inputPerMTok: 2, outputPerMTok: 10, cacheReadMult: 0.05, cacheWrite5mMult: 1.25, cacheWrite1hMult: 2 },
   ],
 };
